@@ -1,5 +1,7 @@
-import { Request, Response, NextFunction } from 'express';
+/// <reference types="cookie-session" />
+import { RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
+
 
 interface UserPayload {
   id: string;
@@ -14,11 +16,7 @@ declare global {
   }
 }
 
-export const currentUser = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+export const currentUser: RequestHandler = (req, res, next) => {
   if (!req.session?.jwt) {
     return next();
   }
